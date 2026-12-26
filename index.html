@@ -4,106 +4,195 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sean Lee</title>
+<!-- Favicon: "SL" in a teal circle -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2300796b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='600' fill='white' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E">
+<!-- Fonts: Inter for text, Source Serif 4 for headings -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #00796b; --text: #212529; --muted: #6c757d; --bg: #ffffff;
-    --line: #e9ecef; --card: #f8f9fa; --badge: #00796b;
+    --accent: #00796b; --accent-dark: #00564c;
+    --text: #1a1f1f; --muted: #4f5757; --bg: #ffffff;
+    --line: #e0eceb; --card: #fafdfc; --badge: #00796b;
+    --tint: #f3f9f8;                          /* very slight teal fill for nav + sidebar */
+    --shadow: 0 2px 8px rgba(0, 77, 69, .06), 0 1px 2px rgba(0, 0, 0, .04);
+    --glow: rgba(0, 121, 107, .18);
+    --page-bg: linear-gradient(to right, #ffffff 0%, #f1f2f3 100%);   /* light to slightly darker grey */
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   }
   html.dark {
-    --accent: #4db6ac; --text: #e8e8e8; --muted: #a0a6ad; --bg: #1c1c1d;
-    --line: #333; --card: #252527; --badge: #4db6ac;
+    --accent: #4db6ac; --accent-dark: #80cbc4;
+    --text: #eef2f2; --muted: #b4c0c0; --bg: #161a1b;
+    --line: #2c3a39; --card: #1e2626; --badge: #4db6ac;
+    --tint: #1b2424;
+    --glow: rgba(77, 182, 172, .18);
+    --page-bg: linear-gradient(to right, #1a1e1f 0%, #121515 100%);
+    --shadow: 0 2px 8px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .2);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 300; color: var(--text); background: var(--bg); line-height: 1.65; transition: background .2s, color .2s; }
-  a { color: var(--accent); text-decoration: none; }
+  html, body { overflow-x: clip; }
+  body { font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-weight: 400; font-size: 17px; color: var(--text); background: var(--page-bg); background-attachment: fixed; min-height: 100vh; line-height: 1.7; transition: background .2s, color .2s; }
+  a { color: var(--accent); text-decoration: none; font-weight: 500; }
   a:hover { text-decoration: underline; }
-  b, strong { font-weight: 500; }
+  b, strong { font-weight: 600; }
 
   /* Navbar */
-  nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 10; }
-  .nav-inner { max-width: 930px; margin: 0 auto; padding: .9rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .brand { color: var(--text); font-size: 1.15rem; }
-  .brand b { color: var(--accent); }
-  .menu { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
-  .menu a { color: var(--text); font-weight: 400; }
-  .menu a:hover, .menu a.active { color: var(--accent); text-decoration: none; }
+  nav { position: sticky; top: 0; background: var(--tint); box-shadow: var(--shadow); z-index: 10; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: .9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .brand { color: var(--text); font-size: 1.2rem; font-weight: 300; }
+  .brand b { color: var(--text); font-weight: 600; }
+  .menu { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .menu a { color: var(--text); font-weight: 300; }
+  .menu a:hover { color: var(--accent); text-decoration: none; }
+  .menu a.active { color: var(--accent); font-weight: 500; }
   .toggle { background: none; border: none; cursor: pointer; color: var(--text); display: flex; }
   .toggle:hover { color: var(--accent); }
 
-  main { max-width: 930px; margin: 0 auto; padding: 2.5rem 1.2rem 3rem; }
+  /* Page layout: sidebar + content */
+  .layout { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; display: grid; grid-template-columns: 250px 1fr; gap: 2.5rem; align-items: start; }
 
-  /* Header */
-  .post-title { font-size: 2.6rem; font-weight: 300; line-height: 1.2; }
-  .post-title b { color: var(--accent); font-weight: 500; }
-  .desc { color: var(--muted); margin: .4rem 0 2rem; }
+  /* Sidebar */
+  aside { position: sticky; top: 90px; background: var(--tint); box-shadow: var(--shadow); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1rem; text-align: center; line-height: 1.45; }
+  aside img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: var(--card); box-shadow: 0 2px 6px rgba(0,0,0,.10); }
+  aside h2.name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--text); margin: .55rem 0 .15rem; }
+  aside .role { font-size: .85rem; font-weight: 500; color: var(--text); }
+  aside .org { color: var(--muted); font-size: .82rem; }
+  aside .loc { color: var(--muted); font-size: .82rem; display: flex; align-items: center; justify-content: center; gap: .3rem; margin-top: .2rem; }
+  aside .loc svg { width: 11px; height: 11px; }
+  .side-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; padding: .42rem .7rem; border-radius: 8px; font-weight: 600; font-size: .92rem; margin-top: .45rem; transition: transform .15s, box-shadow .15s; }
+  .side-btn svg { width: 17px; height: 14px; }
+  .side-btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-solid { background: linear-gradient(135deg, var(--accent-dark), var(--accent) 55%, #26a69a); color: #fff; box-shadow: 0 4px 12px var(--glow); margin-top: .9rem; }
+  .btn-solid:hover { filter: brightness(1.08); color: #fff; }
+  html.dark .btn-solid { color: #0f1a19; }
 
-  .about { display: flow-root; }
-  .profile { float: right; width: 34%; max-width: 260px; margin: 0 0 1rem 2rem; text-align: center; }
-  .profile img { width: 100%; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.12); background: var(--card); aspect-ratio: 4/5; object-fit: cover; }
-  .profile .addr { font-size: .85rem; color: var(--muted); margin-top: .6rem; line-height: 1.4; }
-  .about p { margin-bottom: 1rem; }
+  /* Round social icons in the sidebar */
+  .side-social { display: flex; justify-content: center; gap: .5rem; margin-top: .8rem; }
+  .side-social a { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg); border: 1px solid var(--line); color: var(--muted); transition: color .15s, border-color .15s, transform .15s; }
+  .side-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+  .side-social svg { width: 16px; height: 16px; }
+  .btn-outline { background: linear-gradient(135deg, #ffffff 0%, #ffffff 40%, #e3f2f0 100%); color: var(--accent); border: 1.5px solid var(--line); }
+  html.dark .btn-outline { background: linear-gradient(135deg, var(--bg) 0%, var(--bg) 40%, #233534 100%); }
+  .btn-outline:hover { border-color: var(--accent); }
+  .side-section { text-align: left; border-top: 1px solid var(--line); margin-top: .9rem; padding-top: .8rem; }
+  .side-section h3 { font-size: .98rem; font-weight: 700; margin-bottom: .25rem; }
+  .side-section p { color: var(--muted); font-size: .9rem; }
+  .side-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .side-tags span { background: var(--bg); color: var(--accent); border: 1px solid var(--line); font-size: .85rem; font-weight: 500; padding: .15rem .6rem; border-radius: 999px; }
 
-  h2 { font-size: 1.5rem; font-weight: 400; color: var(--accent); margin: 2.6rem 0 1rem; }
+  /* Main content */
+  main { min-width: 0; max-width: 760px; position: relative; isolation: isolate; }   /* keeps lines from running too far right */
+
+  /* Soft blurred background shapes behind the headline */
+  main::before, main::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+  main::before { width: 340px; height: 340px; top: -90px; left: -120px; background: radial-gradient(circle, rgba(0, 150, 136, .16), transparent 70%); }
+  main::after { width: 260px; height: 260px; top: 60px; right: -60px; background: radial-gradient(circle, rgba(38, 166, 154, .12), transparent 70%); }
+  .pill { display: inline-flex; align-items: center; gap: .4rem; background: var(--tint); border: 1px solid var(--line); color: var(--accent-dark); font-weight: 500; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .post-title { font-family: var(--serif); font-size: calc(2.6rem - 2pt); font-weight: 600; line-height: 1.15; margin: 1rem 0 .8rem; letter-spacing: -.02em; }
+  .post-title b { color: var(--accent); font-weight: 600; }
+  .desc { color: var(--muted); font-size: 1.15rem; line-height: 1.45; margin-bottom: 1.2rem; }
+
+  .about p { margin-bottom: .6rem; font-size: 17px; line-height: 1.5; }
+
+  h2 { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; color: var(--text); margin: 0 0 1rem; letter-spacing: -.01em; }
   h2 a { color: inherit; }
+
+  /* Small uppercase teal label (with icon) above each section heading */
+  .sec-head { margin-top: 3rem; }
+  .eyebrow { display: flex; align-items: center; gap: .45rem; color: var(--accent); font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .2rem; }
+  .eyebrow svg { width: 16px; height: 16px; }
+
+  /* Underline that slides in on text links */
+  .about a, .news a, .tl-item a, .side-section a, .desc a {
+    background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat;
+    transition: background-size .3s ease;
+  }
+  .about a:hover, .news a:hover, .tl-item a:hover, .side-section a:hover, .desc a:hover { background-size: 100% 1.5px; text-decoration: none; }
+
+  /* Fade-in on scroll */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
   /* News */
   .news { width: 100%; border-collapse: collapse; }
-  .news td { padding: .45rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
-  .news td:first-child { width: 110px; font-weight: 500; white-space: nowrap; }
+  .news td { padding: .55rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .news td:first-child { width: 110px; font-weight: 600; white-space: nowrap; color: var(--accent-dark); }
 
   /* Publications */
   .pub { display: flex; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .abbr { flex: 0 0 90px; }
-  .abbr span { display: block; text-align: center; background: var(--badge); color: #fff; font-size: .8rem; font-weight: 500; padding: .2rem .4rem; border-radius: 3px; }
-  .pub .title { font-weight: 500; }
+  .abbr span { display: block; text-align: center; background: var(--badge); color: #fff; font-size: .8rem; font-weight: 600; padding: .2rem .4rem; border-radius: 4px; }
+  .pub .title { font-weight: 600; }
   .pub .author { font-size: .95rem; }
-  .pub .author em { font-style: normal; font-weight: 500; text-decoration: underline; }
+  .pub .author em { font-style: normal; font-weight: 600; text-decoration: underline; }
   .pub .venue { font-style: italic; color: var(--muted); font-size: .95rem; }
   .btns { margin-top: .4rem; display: flex; gap: .4rem; flex-wrap: wrap; }
   .btns a { font-size: .75rem; text-transform: uppercase; border: 1px solid var(--text); color: var(--text); padding: .1rem .55rem; border-radius: 3px; }
   .btns a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
   /* Projects */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.1); }
-  .card .thumb { height: 130px; background: linear-gradient(135deg, var(--accent), #6a5acd); opacity: .85; }
-  .card .body { padding: 1rem; }
-  .card h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: .3rem; }
-  .card p { font-size: .92rem; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.3rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 77, 69, .10); }
+  .card .thumb { height: 120px; background: linear-gradient(135deg, #4a6cf7, #6a5acd); }
+  .card .body { padding: 1rem 1.1rem 1.2rem; }
+  .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .3rem; }
+  .card p { font-size: .95rem; color: var(--muted); }
 
   /* Education timeline */
-  .timeline { border-left: 2px solid var(--line); padding-left: 1.4rem; }
-  .tl-item { position: relative; margin-bottom: 1.3rem; }
-  .tl-item::before { content: ""; position: absolute; left: -1.85rem; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-  .tl-item .when { font-size: .85rem; color: var(--muted); }
-  .tl-item h3 { font-size: 1.05rem; font-weight: 500; }
+  .timeline { border-left: 3px solid var(--line); padding-left: 1.5rem; }
+  .tl-item { position: relative; margin-bottom: 1.4rem; }
+  .tl-item::before { content: ""; position: absolute; left: -2.05rem; top: .5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--tint); transition: transform .25s ease; }
+  .tl-item:hover::before { transform: scale(1.35); }
+  .tl-item .when { font-size: .9rem; color: var(--muted); font-weight: 500; }
+  .tl-item h3 { font-size: 1.1rem; font-weight: 700; }
+  .tl-item p { color: var(--muted); }
 
-  /* Social */
-  .social { display: flex; justify-content: center; gap: 1.4rem; margin: 3rem 0 .8rem; }
-  .social a { color: var(--text); }
-  .social a:hover { color: var(--accent); }
-  .social svg { width: 30px; height: 30px; }
-  .contact-note { text-align: center; color: var(--muted); font-size: .95rem; }
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; padding: 1.2rem; }
 
-  footer { border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; padding: 1.2rem; }
-
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 2rem; }
+    aside { position: static; }
+    .post-title { font-size: 2.1rem; }
+  }
   @media (max-width: 640px) {
-    .profile { float: none; width: 60%; margin: 0 auto 1.5rem; }
-    .post-title { font-size: 2rem; }
     .pub { flex-direction: column; gap: .5rem; }
     .abbr { flex: none; width: 90px; }
   }
+
+  /* ===== Two-tone preview: teal primary, orange only for highlights and gradient ends ===== */
+  :root { --hi: #f28c28; --hi-soft: #ffe3c7; }   /* orange */
+  html.dark { --hi: #ffa552; --hi-soft: #4a3320; }
+
+  /* Gradient ends */
+  .btn-solid { background: linear-gradient(135deg, var(--accent-dark), var(--accent) 55%, #26a69a); }   /* teal only */
+  .btn-outline { background: linear-gradient(135deg, #ffffff 0%, #ffffff 40%, var(--hi-soft) 100%); }   /* white to orange, teal text */
+  html.dark .btn-outline { background: linear-gradient(135deg, var(--bg) 0%, var(--bg) 40%, var(--hi-soft) 100%); }
+  .post-title b { background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 55%, var(--hi) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  main::after { background: radial-gradient(circle, rgba(242, 140, 40, .12), transparent 70%); }
+  .timeline { border-image: linear-gradient(to bottom, var(--line) 0%, var(--line) 70%, var(--hi-soft) 100%) 1; }
+
+  /* Highlights */
+  .pill::before { background: var(--hi); }
+  .tl-item:first-child::before { background: var(--hi); }
+  .tl-item:hover::before { background: var(--hi); }
+  .about a, .news a, .tl-item a, .side-section a, .desc a { background-image: linear-gradient(90deg, var(--accent), var(--hi)); }
+  .menu a.active { box-shadow: inset 0 -1px 0 var(--hi); }
+  .side-social a:hover { color: var(--hi); border-color: var(--hi); }
+  aside img { border-color: transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, var(--accent), var(--accent) 60%, var(--hi)) border-box; }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="#"><b>Your</b> Name</a>
+    <a class="brand" href="#"><b>Sean</b> Lee</a>
     <div class="menu">
       <a class="active" href="#about">about</a>
-      <a href="#publications">publications</a>
+      <!-- <a href="#publications">publications</a> -->
       <a href="#projects">projects</a>
       <a href="#education">education</a>
       <a href="cv.pdf" target="_blank">cv</a>
@@ -114,93 +203,153 @@
   </div>
 </nav>
 
-<main>
-  <h1 class="post-title" id="about"><b>Sean Lee</b> </h1>
-  <p class="desc">MSc student in Immunology at <a href="#">Harvard Medical School</a> · Aspiring master's student in Immunology</p>
+<div class="layout">
 
-  <div class="about">
-    <div class="profile">
-      <img src="photo.jpg" alt="Photo of Your Name">
-      <p class="addr">Immunology<br>Harvard Medical School<br>Boston, MA</p>
+  <!-- ===== Left sidebar ===== -->
+  <aside>
+    <img src="photo.jpg" alt="Photo of Sean Lee" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23d5d5d5%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%23a8a8a8%22/><path d=%22M16 100c0-22 15-34 34-34s34 12 34 34z%22 fill=%22%23a8a8a8%22/></svg>'">
+    <h2 class="name">Sean Lee</h2>
+    <div class="role">MSc Immunology Student</div>
+    <div class="org">Harvard Medical School</div>
+    <div class="loc">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Boston, MA
     </div>
-    <p>Hi! I'm a master's student in <b>Immunology</b> at Harvard Medical School, working with <a href="#">[Supervisor]</a> on [one-line description of your thesis topic].</p>
-    <p>My research interests lie at the intersection of <b>Immunology</b> and <b>Molecular biology</b>. I'm particularly curious about [a specific question you find exciting], and I enjoy [building tools / running experiments / theory — what you like doing].</p>
-    <p>Before that, I completed my BSc in Biotechnology and Statistics at Korea University, where I worked with both <b>RNA</b> and <b>Nanobodies</b>. I am currently applying for <b>PhD positions starting in 2027</b>.</p>
-  </div>
 
-  <h2>News</h2>
-  <table class="news">
-    <tr><td>2027</td><td>Applying for PhD programs.</td></tr>
-  </table>
-<!--
-  <h2 id="publications">selected publications</h2>
-  <div class="pub">
-    <div class="abbr"><span>Preprint</span></div>
-    <div>
-      <div class="title">Title of Your Paper or Thesis Goes Here</div>
-      <div class="author"><em>Your Name</em>, Co-Author One, and Supervisor Name</div>
-      <div class="venue">arXiv preprint, 2026</div>
-      <div class="btns"><a href="#">abs</a><a href="#">pdf</a><a href="#">code</a></div>
-    </div>
-  </div>
-  <div class="pub"> -->
-    <div class="abbr"><span>Workshop</span></div>
-    <div>
-      <div class="title">Another Piece of Work, Report, or Poster</div>
-      <div class="author">Co-Author, <em>Your Name</em></div>
-      <div class="venue">[Workshop name], 2025</div>
-      <div class="btns"><a href="#">pdf</a><a href="#">poster</a></div>
-    </div>
-  </div>
-
-  <h2 id="projects">Projects</h2>
-  <div class="grid">
-    <a class="card" href="#" style="text-decoration:none;color:inherit">
-      <div class="thumb"></div>
-      <div class="body"><h3>Project one</h3><p>One or two sentences: problem, approach, result.</p></div>
+    <a class="side-btn btn-solid" href="cv.pdf" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
+      Download CV
     </a>
-    <a class="card" href="#" style="text-decoration:none;color:inherit">
-      <div class="thumb" style="background:linear-gradient(135deg,#2698ba,#5ec2a6)"></div>
-      <div class="body"><h3>Project two</h3><p>Short description of another project or course work.</p></div>
+    <a class="side-btn btn-outline" href="mailto:you@example.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+      Contact Me
     </a>
-    <a class="card" href="#" style="text-decoration:none;color:inherit">
-      <div class="thumb" style="background:linear-gradient(135deg,#f39c12,#e74c3c)"></div>
-      <div class="body"><h3>Project three</h3><p>Open-source tool, hackathon, or side research.</p></div>
-    </a>
-  </div>
 
-  <h2 id="education">Education</h2>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="when">2026 – present</div>
-      <h3>MSc in Immunology, Harvard Medical School</h3>
-      <!--<p>Thesis: "[Title]" · Supervisor: [Name] · GPA: [x]</p>-->
+    <div class="side-social">
+      <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></a>
+      <a href="https://scholar.google.com/" target="_blank" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.92A8.96 8.96 0 0 1 12 9.9c2.9 0 5.48 1.37 7.16 3.52L24 9.5z"/></svg></a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
     </div>
-    <div class="tl-item">
-      <div class="when">2021 – 2024</div>
-      <h3>BSc in Biotechnology&Statistics, Korea University</h3>
-      <p>[Honors, exchange semester, or highlight]</p>
-    </div>
-  </div>
 
-  <div class="social">
-    <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></a>
-    <a href="https://scholar.google.com/" target="_blank" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.92A8.96 8.96 0 0 1 12 9.9c2.9 0 5.48 1.37 7.16 3.52L24 9.5z"/></svg></a>
-    <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
-    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-  </div>
-  <p class="contact-note">The best way to reach me is by email.</p>
-</main>
+    <div class="side-section">
+      <h3>Research Focus</h3>
+      <p>[One or two sentences summarizing your research identity, e.g. "I study how ... to develop ..."]</p>
+      <div class="side-tags"><span>Immunology</span><span>Molecular biology</span><span>RNA</span><span>Nanobodies</span></div>
+    </div>
+  </aside>
+
+  <!-- ===== Main content ===== -->
+  <main>
+    <span class="pill">Harvard Medical School · Immunology</span>
+    <h1 class="post-title" id="about">[Your research headline, e.g. <b>Engineering Immunity</b> for ...]</h1>
+    <p class="desc">Aspiring PhD researcher in Immunology, applying for positions starting in 2027.</p>
+
+    <div class="about">
+      <p>Hi! I'm a master's student in <b>Immunology</b> at Harvard Medical School, working with <a href="#">[Supervisor]</a> on [one-line description of your thesis topic].</p>
+      <p>My research interests lie at the intersection of <b>Immunology</b> and <b>Molecular biology</b>. I'm particularly curious about [a specific question you find exciting], and I enjoy [building tools / running experiments / theory — what you like doing].</p>
+      <p>Before that, I completed my BSc in Biotechnology and Statistics at Korea University, where I worked with both <b>RNA</b> and <b>Nanobodies</b>. I am currently applying for <b>PhD positions starting in 2027</b>.</p>
+    </div>
+
+    <div class="sec-head reveal">
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>Updates</div>
+      <h2>News</h2>
+    </div>
+    <table class="news reveal">
+      <tr><td>2027</td><td>Applying for PhD programs.</td></tr>
+    </table>
+
+    <!-- Publications (hidden for now: remove this line and the matching end line to show)
+    <h2 id="publications">Selected publications</h2>
+    <div class="pub">
+      <div class="abbr"><span>Preprint</span></div>
+      <div>
+        <div class="title">Title of Your Paper or Thesis Goes Here</div>
+        <div class="author"><em>Sean Lee</em>, Co-Author One, and Supervisor Name</div>
+        <div class="venue">arXiv preprint, 2026</div>
+        <div class="btns"><a href="#">abs</a><a href="#">pdf</a><a href="#">code</a></div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="abbr"><span>Workshop</span></div>
+      <div>
+        <div class="title">Another Piece of Work, Report, or Poster</div>
+        <div class="author">Co-Author, <em>Sean Lee</em></div>
+        <div class="venue">[Workshop name], 2025</div>
+        <div class="btns"><a href="#">pdf</a><a href="#">poster</a></div>
+      </div>
+    </div>
+    end of hidden publications -->
+
+    <div class="sec-head reveal" id="projects">
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7 15h10"/></svg>Research</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="grid reveal">
+      <a class="card" href="#" style="text-decoration:none;color:inherit">
+        <div class="thumb"></div>
+        <div class="body"><h3>Project one</h3><p>One or two sentences: problem, approach, result.</p></div>
+      </a>
+      <a class="card" href="#" style="text-decoration:none;color:inherit">
+        <div class="thumb" style="background:linear-gradient(135deg,#2698ba,#5ec2a6)"></div>
+        <div class="body"><h3>Project two</h3><p>Short description of another project or course work.</p></div>
+      </a>
+      <a class="card" href="#" style="text-decoration:none;color:inherit">
+        <div class="thumb" style="background:linear-gradient(135deg,#f39c12,#e74c3c)"></div>
+        <div class="body"><h3>Project three</h3><p>Open-source tool, hackathon, or side research.</p></div>
+      </a>
+    </div>
+
+    <div class="sec-head reveal" id="education">
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6"/></svg>Background</div>
+      <h2>Education</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="when">2026 – present</div>
+        <h3>MSc in Immunology, Harvard Medical School</h3>
+        <!--<p>Thesis: "[Title]" · Supervisor: [Name] · GPA: [x]</p>-->
+      </div>
+      <div class="tl-item">
+        <div class="when">2021 – 2024</div>
+        <h3>BSc in Biotechnology &amp; Statistics, Korea University</h3>
+        <p>[Honors, exchange semester, or highlight]</p>
+      </div>
+    </div>
+
+  </main>
+</div>
 
 <footer>© 2026 Sean Lee</footer>
 
 <script>
   const root = document.documentElement;
+  root.classList.add('js');
   try { if (localStorage.getItem('theme') === 'dark') root.classList.add('dark'); } catch (e) {}
   document.getElementById('toggle').addEventListener('click', () => {
     root.classList.toggle('dark');
     try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
   });
+
+  // Bold the menu link for the section currently on screen
+  const links = [...document.querySelectorAll('.menu a[href^="#"]')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function setActive() {
+    let current = sections[0];
+    sections.forEach(s => { if (s.getBoundingClientRect().top < 140) current = s; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+
+  // Fade sections in as they scroll into view
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else { revealEls.forEach(el => el.classList.add('visible')); }
 </script>
 </body>
 </html>
